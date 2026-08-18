@@ -7,6 +7,7 @@ public class SinkModule : Module
     {
         await foreach (var segment in In.ReadAllAsync(cancellationToken))
         {
+            Console.WriteLine("Sink");
             var data = await DataReader.ReadAsync(segment, cancellationToken);
         }
     }
