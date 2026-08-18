@@ -1,6 +1,4 @@
-﻿
-
-using MiniBoxGemini;
+﻿using MiniBoxGemini;
 
 var dataSource = new FileDataReader("Samples\\Sample");
 
@@ -10,7 +8,7 @@ var processingModule = new ProcessingModule();
 
 var sink = new SinkModule();
 
-var builder = new GraphBuilder()
+var graph = new GraphBuilder()
     .SetDataSource(dataSource)
     .AddModule(source)
     .AddModule(processingModule)
@@ -20,4 +18,5 @@ var builder = new GraphBuilder()
     .Connect(processingModule.Out, sink.In)
     .Build();
     
-await builder.RunAsync();
+IAppExecuter appExecuter = new AppExecuter();
+await appExecuter.ExecuteAsync([graph]);
